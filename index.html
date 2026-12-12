@@ -4,53 +4,71 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Для Добрыни ❤️</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#642b43;background:radial-gradient(circle at 20% 10%,#fff5f7,transparent 35%),linear-gradient(135deg,#f9dce6,#fcecf0 48%,#f6d5e0);overflow-x:hidden}
-button{font:inherit;cursor:pointer;border:0}.screen{min-height:100vh;display:grid;place-items:center;padding:24px}.hidden{display:none!important}
-.cover-wrap{text-align:center;max-width:680px}.heart{width:min(72vw,330px);aspect-ratio:1;position:relative;margin:0 auto 26px;cursor:pointer;filter:drop-shadow(0 18px 24px #a84c6b45);transition:transform .35s}.heart:hover{transform:translateY(-5px) scale(1.025)}.heart:before,.heart:after{content:"";position:absolute;width:52%;height:82%;background:linear-gradient(145deg,#f66c91,#d92f68);border-radius:50% 50% 8% 8%;top:8%;}.heart:before{left:50%;transform:rotate(-45deg);transform-origin:0 100%}.heart:after{left:-2%;transform:rotate(45deg);transform-origin:100% 100%}.heart-label{position:absolute;z-index:2;inset:30% 10% 20%;display:grid;place-items:center;color:white;text-shadow:0 2px 6px #9b214d;font-size:clamp(28px,6vw,43px);font-weight:bold;pointer-events:none}.subtitle{font-size:clamp(18px,3vw,24px);margin:0 0 18px}.primary{background:#bd416b;color:white;padding:13px 24px;border-radius:999px;box-shadow:0 8px 18px #9f31502b}.primary:disabled{opacity:.55;cursor:wait}.letter{max-width:650px;background:#fff9f8ed;border:1px solid #fff;border-radius:26px;padding:clamp(24px,5vw,48px);text-align:center;box-shadow:0 20px 60px #9b46632b;line-height:1.7;font-size:clamp(19px,3vw,25px)}.letter h1{color:#bd416b}.next{display:inline-block;margin-top:22px;font-size:34px;color:#bd416b;text-decoration:none;animation:bob 1s infinite alternate}@keyframes bob{to{transform:translateX(9px)}}
-.album-screen{padding:22px;display:block}.album{width:min(1100px,100%);min-height:calc(100vh - 44px);margin:auto;background:#fff9f0;border-radius:18px;box-shadow:0 22px 65px #71374a38;overflow:hidden;border:8px solid #8e4a5e;display:flex;flex-direction:column}.album-head{padding:20px 24px;background:linear-gradient(100deg,#7f3b55,#b65c78);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.album-head h1{margin:0;font-size:clamp(25px,4vw,38px)}.album-head p{margin:5px 0 0;color:#ffe9ef}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar button{border-radius:30px;padding:10px 15px;background:#fff;color:#813d57}.book{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:570px;background:#f9eedf;padding:22px;gap:2px}.page{background:#fffdf7;min-height:520px;padding:20px;border:1px solid #eadac8;box-shadow:inset 0 0 25px #9e7a4c0b;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}.page:first-child{border-radius:12px 2px 2px 12px}.page:last-child{border-radius:2px 12px 12px 2px}.page img{max-width:100%;max-height:390px;object-fit:contain;border-radius:8px;box-shadow:0 8px 22px #4d26301b}.empty{color:#b18a8f;text-align:center;line-height:1.6}.empty b{display:block;font-size:26px;color:#a35b70;margin-bottom:8px}.caption{font-size:14px;color:#a27c7e;margin-top:12px;overflow-wrap:anywhere}.nav{display:flex;justify-content:center;gap:18px;align-items:center;padding:16px;background:#f1dfd5}.nav button{background:#8e4a5e;color:white;border-radius:25px;padding:10px 20px}.nav button:disabled{opacity:.35;cursor:not-allowed}.status{min-height:22px;text-align:center;color:#8e4a5e;font:14px Arial;padding:8px}.small{font:13px Arial;color:#8b6972;text-align:center;padding:0 16px 16px}
-@media(max-width:700px){.book{grid-template-columns:1fr;padding:12px}.page{min-height:360px}.page img{max-height:290px}.page:last-child{display:none}.album{min-height:calc(100vh - 24px)}.album-screen{padding:12px}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#653448;background:radial-gradient(circle at 15% 15%,#fff 0,transparent 28%),linear-gradient(135deg,#f9dce6,#fff0e8 55%,#f3d4df);overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}.hidden{display:none!important}.screen{min-height:100vh;display:grid;place-items:center;padding:22px}
+.primary{background:linear-gradient(135deg,#c44b72,#913b61);color:#fff;padding:13px 24px;border-radius:30px;box-shadow:0 9px 22px #92365338;transition:.25s}.primary:hover{transform:translateY(-3px);box-shadow:0 13px 26px #9236534a}
+.cover-wrap{text-align:center;width:min(560px,100%);animation:rise .8s both}.card-cover{position:relative;width:min(82vw,410px);height:min(112vw,510px);max-height:510px;margin:0 auto 25px;border-radius:20px;background:linear-gradient(145deg,#fff8f1,#f5cbd6 58%,#d87b96);box-shadow:0 25px 55px #75374a35;display:grid;place-items:center;overflow:hidden;cursor:pointer;border:9px solid #fff9f4;transition:transform .45s}.card-cover:hover{transform:translateY(-7px) rotate(-1deg)}.card-cover:before,.card-cover:after{content:"";position:absolute;border:1px solid #fff9;inset:18px;border-radius:12px;pointer-events:none}.card-cover:after{inset:29px;border-style:dashed}.card-cover .ornament{position:absolute;color:#fff8;font-size:58px}.ornament.a{top:38px;left:45px}.ornament.b{bottom:38px;right:45px}.cover-text{z-index:1;text-align:center;padding:30px;color:#8e3e5b;text-shadow:0 1px #fff}.cover-text .small{font:italic 20px Georgia}.cover-text h1{font-size:clamp(38px,8vw,60px);margin:13px 0}.cover-text .line{height:2px;width:110px;background:#b75d78;margin:15px auto}.cover-text p{font-size:18px;margin:0}.hint{font-size:19px;margin:0 0 16px}.letter{max-width:680px;background:#fffaf6ed;border:1px solid #fff;border-radius:24px;padding:clamp(26px,5vw,52px);text-align:center;box-shadow:0 20px 60px #9b46632b;line-height:1.75;font-size:clamp(19px,3vw,25px);animation:letterOpen .8s cubic-bezier(.2,.8,.2,1) both}.letter h1{color:#bd416b;font-size:clamp(32px,6vw,48px);margin:0 0 18px}.next{display:inline-grid;place-items:center;margin-top:18px;width:55px;height:55px;border-radius:50%;background:#bd416b;color:white;text-decoration:none;font:32px Arial;box-shadow:0 7px 20px #bd416b55;animation:bob 1s infinite alternate}
+.album-screen{display:block;padding:18px}.album{width:min(1160px,100%);min-height:calc(100vh - 36px);margin:auto;background:#fff9f0;border:8px solid #8e4a5e;border-radius:20px;box-shadow:0 22px 65px #71374a38;overflow:hidden;display:flex;flex-direction:column;animation:rise .7s both}.album-head{padding:18px 24px;background:linear-gradient(105deg,#7f3b55,#b65c78);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.album-head h1{margin:0;font-size:clamp(26px,4vw,38px)}.album-head p{margin:5px 0 0;color:#ffe9ef}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar button{border-radius:30px;padding:10px 15px;background:#fff;color:#813d57;transition:.2s}.toolbar button:hover{transform:translateY(-2px);background:#fff0f4}.toolbar button:disabled{opacity:.5;cursor:wait}
+.book{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:570px;background:linear-gradient(90deg,#f4e4d4,#fff5e8 50%,#f4e4d4);padding:18px;gap:3px}.page{background:#fffdf7;min-height:540px;padding:18px;border:1px solid #eadac8;box-shadow:inset 0 0 25px #9e7a4c0b;display:flex;flex-direction:column;position:relative;transform-origin:left center;animation:pageIn .55s both}.page:first-child{border-radius:12px 2px 2px 12px}.page:last-child{border-radius:2px 12px 12px 2px;transform-origin:right center}.page.flip{animation:flip .55s ease}.slots{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1}.slot{min-height:220px;border:2px dashed #e2bdc7;border-radius:13px;background:linear-gradient(145deg,#fffaf7,#fdf0f2);display:grid;place-items:center;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}.slot:hover{transform:translateY(-3px);border-color:#c87991;box-shadow:0 9px 22px #8e4a5e18}.slot img{width:100%;height:100%;min-height:220px;object-fit:cover;position:absolute;inset:0;animation:photoIn .5s both}.slot .slot-empty{position:relative;z-index:1;text-align:center;padding:12px;color:#a77b86;font:14px Arial}.slot-empty .plus{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin:0 auto 9px;background:#f4dce4;color:#a34f6b;font:30px Arial}.slot .choose{position:absolute;z-index:2;bottom:9px;left:9px;right:9px;background:#ffffffed;color:#85435a;border-radius:20px;padding:9px 8px;font:13px Arial;box-shadow:0 3px 12px #54243520}.slot .choose:hover{background:#fff}.slot input{display:none}.slot-number{position:absolute;z-index:2;top:8px;left:9px;background:#ffffffdb;color:#8b5667;border-radius:12px;padding:4px 8px;font:11px Arial}.nav{display:flex;justify-content:center;gap:18px;align-items:center;padding:14px;background:#f1dfd5}.nav button{background:#8e4a5e;color:white;border-radius:25px;padding:10px 20px;transition:.2s}.nav button:hover:not(:disabled){transform:translateY(-2px)}.nav button:disabled{opacity:.35;cursor:not-allowed}.status{min-height:24px;text-align:center;color:#8e4a5e;font:14px Arial;padding:8px}.small-note{font:12px Arial;color:#987b80;text-align:center;padding:0 14px 12px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@keyframes letterOpen{from{opacity:0;transform:scale(.88) rotateX(12deg)}to{opacity:1;transform:scale(1) rotateX(0)}}@keyframes photoIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}@keyframes pageIn{from{opacity:.4;transform:rotateY(-8deg)}to{opacity:1;transform:rotateY(0)}}@keyframes flip{50%{transform:rotateY(-12deg);opacity:.7}100%{transform:rotateY(0);opacity:1}}@keyframes bob{to{transform:translateX(7px)}}@media(max-width:720px){.book{grid-template-columns:1fr;padding:10px}.page{min-height:500px}.page:nth-child(2){display:none}.slot{min-height:190px}.slot img{min-height:190px}.album-screen{padding:10px}.album{min-height:calc(100vh - 20px)}.card-cover{height:430px}}
+@media(max-width:390px){.slots{gap:9px}.slot{min-height:160px}.slot img{min-height:160px}.page{padding:12px}}
 </style></head>
 <body>
-<section id="welcome" class="screen"><div class="cover-wrap"><div class="heart" id="openCard"><div class="heart-label">Для<br>Добрыни</div></div><p class="subtitle">Нажми на сердечко ❤️</p><button class="primary" id="openButton">Открыть открытку</button></div></section>
+<section id="welcome" class="screen"><div class="cover-wrap"><div class="card-cover" id="openCard" role="button" tabindex="0" aria-label="Открыть открытку"><span class="ornament a">✦</span><span class="ornament b">♡</span><div class="cover-text"><div class="small">С любовью и теплом</div><div class="line"></div><h1>Для<br>Добрыни</h1><div class="line"></div><p>Особенный день · 2026</p></div></div><p class="hint">Нажми на открытку, чтобы открыть ❤️</p><button class="primary" id="openButton">Открыть открытку</button></div></section>
 <section id="greeting" class="screen hidden"><div class="letter"><h1>С днём рождения! 🎉</h1><p>Добрыня, это тебе! ❤️</p><p>Желаю счастья, радости, исполнения желаний, крутых приключений и побольше ярких моментов!</p><div>🎁 🎉 🥳</div><a href="#" class="next" id="goAlbum" aria-label="Перейти к альбому">➜</a></div></section>
-<section id="albumScreen" class="screen album-screen hidden"><main class="album"><header class="album-head"><div><h1>Альбом Добрыни</h1><p>Твои фотографии — на память ❤️</p></div><div class="toolbar"><button id="addBtn">＋ Добавить фотографии</button><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic" multiple hidden></div></header><div class="book"><div class="page" id="leftPage"><div class="empty"><b>📖</b>Здесь появятся фотографии.<br>Нажми «Добавить фотографии».</div></div><div class="page" id="rightPage"><div class="empty"><b>❤️</b>Пусть здесь собираются<br>самые тёплые моменты.</div></div></div><div class="nav"><button id="prev">← Назад</button><span id="pageCount">Страница 0</span><button id="next">Вперёд →</button></div><div id="status" class="status" role="status">Загружаем альбом…</div><div class="small">Фотографии сохраняются в отдельном облачном хранилище альбома. Максимум 12 МБ на фото.</div></main></section>
+<section id="albumScreen" class="screen album-screen hidden"><main class="album"><header class="album-head"><div><h1>Альбом Добрыни</h1><p>Твои фотографии — на память ❤️</p></div><div class="toolbar"><button id="addBtn">＋ Добавить фотографии</button><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden></div></header><div class="book"><section class="page" id="leftPage"><div class="slots" id="leftSlots"></div></section><section class="page" id="rightPage"><div class="slots" id="rightSlots"></div></section></div><div class="nav"><button id="prev">← Назад</button><span id="pageCount">Страницы 1–8</span><button id="next">Вперёд →</button></div><div id="status" class="status" role="status">Подключаем альбом…</div><div class="small-note">В каждой ячейке своя кнопка добавления или замены фото. Фотографии сохраняются в облаке.</div></main></section>
 <script>
-const API="https://br-calm-moon-bgp6ojl1-albumapi.compute.c-9.eu-central-1.aws.neon.tech";
-const $=id=>document.getElementById(id);let photos=[],page=0;
+const API="https://br-calm-moon-bgp6ojl1-albumapi.compute.c-9.eu-central-1.aws.neon.tech/";
+const $=id=>document.getElementById(id);let photos=[],page=0,busy=false;
 function show(id){["welcome","greeting","albumScreen"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
-$("openCard").onclick=$("openButton").onclick=()=>show("greeting");
+function openCard(){show("greeting");}
+$("openCard").onclick=$("openButton").onclick=openCard;$("openCard").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openCard();}};
 $("goAlbum").onclick=e=>{e.preventDefault();show("albumScreen");loadPhotos();};
 function setStatus(t){$("status").textContent=t;}
 function render(){
- const left=photos[page],right=photos[page+1];
- $("leftPage").innerHTML=left?'<img alt="Фотография альбома" src="'+left.url+'"><div class="caption">'+new Date(left.lastModified||Date.now()).toLocaleDateString("ru-RU")+'</div>':'<div class="empty"><b>📖</b>Здесь появятся фотографии.<br>Нажми «Добавить фотографии».</div>';
- $("rightPage").innerHTML=right?'<img alt="Фотография альбома" src="'+right.url+'"><div class="caption">'+new Date(right.lastModified||Date.now()).toLocaleDateString("ru-RU")+'</div>':'<div class="empty"><b>❤️</b>Пусть здесь собираются<br>самые тёплые моменты.</div>';
- $("pageCount").textContent=photos.length?('Страницы '+(page+1)+'–'+Math.min(page+2,photos.length)+' из '+photos.length):"Страница 0";
- $("prev").disabled=page===0;$("next").disabled=page+2>=photos.length;
+ const start=page*8;
+ drawPage("leftSlots",start);drawPage("rightSlots",start+4);
+ $("pageCount").textContent="Страницы "+(start+1)+"–"+(start+8);
+ $("prev").disabled=page===0;$("next").disabled=(page+1)*8>=100;
+}
+function drawPage(target,offset){
+ const root=$(target);root.innerHTML="";
+ for(let i=0;i<4;i++){
+  const slot=offset+i,photo=photos.find(p=>p.slot===slot);
+  const cell=document.createElement("div");cell.className="slot";
+  cell.innerHTML='<span class="slot-number">Фото '+(slot+1)+'</span>';
+  if(photo){const img=document.createElement("img");img.src=photo.url;img.alt="Фотография "+(slot+1);cell.appendChild(img);}
+  else{const empty=document.createElement("div");empty.className="slot-empty";empty.innerHTML='<span class="plus">+</span>Добавить фотографию';cell.appendChild(empty);}
+  const input=document.createElement("input");input.type="file";input.accept="image/jpeg,image/png,image/webp,image/gif";input.id="slotfile"+slot;
+  input.onchange=async e=>{if(e.target.files[0])await uploadPhoto(e.target.files[0],slot);};
+  const label=document.createElement("label");label.className="choose";label.htmlFor=input.id;label.textContent=photo?"Заменить фото":"＋ Добавить фото";
+  cell.appendChild(input);cell.appendChild(label);root.appendChild(cell);
+ }
 }
 async function loadPhotos(){
- setStatus("Загружаем фотографии…");
- try{const r=await fetch(API+"/photos");if(!r.ok)throw Error();const d=await r.json();photos=d.photos||[];page=0;render();setStatus(photos.length?"Фотографии загружены из облака.":"Альбом пока пустой — добавь первые фотографии.");}
- catch(e){setStatus("Не удалось загрузить фотографии. Проверь подключение и обнови страницу.");}
+ setStatus("Загружаем фотографии из облака…");
+ try{const r=await fetch(API+"photos");if(!r.ok)throw Error("Сервер ответил: "+r.status);const d=await r.json();photos=d.photos||[];render();setStatus("Фотографий в альбоме: "+photos.length+".");}
+ catch(e){setStatus("Не удалось загрузить фото: "+e.message+". Обнови страницу чуть позже.");}
 }
-$("prev").onclick=()=>{page=Math.max(0,page-2);render();};
-$("next").onclick=()=>{page=Math.min(Math.max(0,photos.length-2),page+2);render();};
+async function uploadPhoto(file,slot){
+ if(busy)return;busy=true;setStatus("Сохраняем фотографию в ячейку "+(slot+1)+"…");
+ try{
+  if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type))throw Error("Выбери JPG, PNG, WEBP или GIF.");
+  if(file.size>12*1024*1024)throw Error("Фото должно быть меньше 12 МБ.");
+  const r=await fetch(API+"upload",{method:"POST",headers:{"Content-Type":file.type,"X-Slot":String(slot)},body:file});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(data.error||"Ошибка загрузки: "+r.status);
+  await loadPhotos();setStatus("Фото сохранено в ячейке "+(slot+1)+" ❤️");
+ }catch(e){setStatus("Не получилось загрузить: "+e.message);}
+ finally{busy=false;render();}
+}
+$("prev").onclick=()=>{page=Math.max(0,page-1);$("leftPage").classList.remove("flip");$("rightPage").classList.remove("flip");void $("leftPage").offsetWidth;$("leftPage").classList.add("flip");$("rightPage").classList.add("flip");render();};
+$("next").onclick=()=>{page=Math.min(12,page+1);$("leftPage").classList.remove("flip");$("rightPage").classList.remove("flip");void $("leftPage").offsetWidth;$("leftPage").classList.add("flip");$("rightPage").classList.add("flip");render();};
 $("addBtn").onclick=()=>$("photoInput").click();
 $("photoInput").onchange=async e=>{
  const files=[...e.target.files||[]];if(!files.length)return;
- $("addBtn").disabled=true;
- try{
-  for(let i=0;i<files.length;i++){
-   const file=files[i];setStatus('Загружаем '+(i+1)+' из '+files.length+': '+file.name);
-   const p=await fetch(API+"/upload-url",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({type:file.type,size:file.size})});
-   if(!p.ok){const er=await p.json().catch(()=>({}));throw Error(er.error||"Не удалось подготовить загрузку.");}
-   const data=await p.json();
-   const put=await fetch(data.putUrl,{method:"PUT",headers:data.headers,body:file});
-   if(!put.ok)throw Error("Не удалось отправить фото в облако. Возможно, браузер заблокировал загрузку.");
-  }
-  setStatus("Готово! Фотографии сохранены ❤️");await loadPhotos();
- }catch(err){setStatus(err.message||"Ошибка загрузки.");}
- finally{$("addBtn").disabled=false;$("photoInput").value="";}
+ for(const file of files){const next=Array.from({length:100},(_,i)=>i).find(i=>!photos.some(p=>p.slot===i));if(next===undefined){setStatus("Альбом заполнен.");break;}await uploadPhoto(file,next);}
+ $("photoInput").value="";
 };
 loadPhotos();
 </script></body></html>
