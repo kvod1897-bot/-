@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Для Добрыни ❤️</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#642b43;background:radial-gradient(circle at 20% 10%,#fff5f7,transparent 35%),linear-gradient(135deg,#f9dce6,#fcecf0 48%,#f6d5e0);overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}.screen{min-height:100vh;display:grid;place-items:center;padding:24px}.hidden{display:none!important}
+.cover-wrap{text-align:center;max-width:680px}.heart{width:min(72vw,330px);aspect-ratio:1;position:relative;margin:0 auto 26px;cursor:pointer;filter:drop-shadow(0 18px 24px #a84c6b45);transition:transform .35s}.heart:hover{transform:translateY(-5px) scale(1.025)}.heart:before,.heart:after{content:"";position:absolute;width:52%;height:82%;background:linear-gradient(145deg,#f66c91,#d92f68);border-radius:50% 50% 8% 8%;top:8%;}.heart:before{left:50%;transform:rotate(-45deg);transform-origin:0 100%}.heart:after{left:-2%;transform:rotate(45deg);transform-origin:100% 100%}.heart-label{position:absolute;z-index:2;inset:30% 10% 20%;display:grid;place-items:center;color:white;text-shadow:0 2px 6px #9b214d;font-size:clamp(28px,6vw,43px);font-weight:bold;pointer-events:none}.subtitle{font-size:clamp(18px,3vw,24px);margin:0 0 18px}.primary{background:#bd416b;color:white;padding:13px 24px;border-radius:999px;box-shadow:0 8px 18px #9f31502b}.primary:disabled{opacity:.55;cursor:wait}.letter{max-width:650px;background:#fff9f8ed;border:1px solid #fff;border-radius:26px;padding:clamp(24px,5vw,48px);text-align:center;box-shadow:0 20px 60px #9b46632b;line-height:1.7;font-size:clamp(19px,3vw,25px)}.letter h1{color:#bd416b}.next{display:inline-block;margin-top:22px;font-size:34px;color:#bd416b;text-decoration:none;animation:bob 1s infinite alternate}@keyframes bob{to{transform:translateX(9px)}}
+.album-screen{padding:22px;display:block}.album{width:min(1100px,100%);min-height:calc(100vh - 44px);margin:auto;background:#fff9f0;border-radius:18px;box-shadow:0 22px 65px #71374a38;overflow:hidden;border:8px solid #8e4a5e;display:flex;flex-direction:column}.album-head{padding:20px 24px;background:linear-gradient(100deg,#7f3b55,#b65c78);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.album-head h1{margin:0;font-size:clamp(25px,4vw,38px)}.album-head p{margin:5px 0 0;color:#ffe9ef}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar button{border-radius:30px;padding:10px 15px;background:#fff;color:#813d57}.book{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:570px;background:#f9eedf;padding:22px;gap:2px}.page{background:#fffdf7;min-height:520px;padding:20px;border:1px solid #eadac8;box-shadow:inset 0 0 25px #9e7a4c0b;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}.page:first-child{border-radius:12px 2px 2px 12px}.page:last-child{border-radius:2px 12px 12px 2px}.page img{max-width:100%;max-height:390px;object-fit:contain;border-radius:8px;box-shadow:0 8px 22px #4d26301b}.empty{color:#b18a8f;text-align:center;line-height:1.6}.empty b{display:block;font-size:26px;color:#a35b70;margin-bottom:8px}.caption{font-size:14px;color:#a27c7e;margin-top:12px;overflow-wrap:anywhere}.nav{display:flex;justify-content:center;gap:18px;align-items:center;padding:16px;background:#f1dfd5}.nav button{background:#8e4a5e;color:white;border-radius:25px;padding:10px 20px}.nav button:disabled{opacity:.35;cursor:not-allowed}.status{min-height:22px;text-align:center;color:#8e4a5e;font:14px Arial;padding:8px}.small{font:13px Arial;color:#8b6972;text-align:center;padding:0 16px 16px}
+@media(max-width:700px){.book{grid-template-columns:1fr;padding:12px}.page{min-height:360px}.page img{max-height:290px}.page:last-child{display:none}.album{min-height:calc(100vh - 24px)}.album-screen{padding:12px}}
+</style></head>
+<body>
+<section id="welcome" class="screen"><div class="cover-wrap"><div class="heart" id="openCard"><div class="heart-label">Для<br>Добрыни</div></div><p class="subtitle">Нажми на сердечко ❤️</p><button class="primary" id="openButton">Открыть открытку</button></div></section>
+<section id="greeting" class="screen hidden"><div class="letter"><h1>С днём рождения! 🎉</h1><p>Добрыня, это тебе! ❤️</p><p>Желаю счастья, радости, исполнения желаний, крутых приключений и побольше ярких моментов!</p><div>🎁 🎉 🥳</div><a href="#" class="next" id="goAlbum" aria-label="Перейти к альбому">➜</a></div></section>
+<section id="albumScreen" class="screen album-screen hidden"><main class="album"><header class="album-head"><div><h1>Альбом Добрыни</h1><p>Твои фотографии — на память ❤️</p></div><div class="toolbar"><button id="addBtn">＋ Добавить фотографии</button><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic" multiple hidden></div></header><div class="book"><div class="page" id="leftPage"><div class="empty"><b>📖</b>Здесь появятся фотографии.<br>Нажми «Добавить фотографии».</div></div><div class="page" id="rightPage"><div class="empty"><b>❤️</b>Пусть здесь собираются<br>самые тёплые моменты.</div></div></div><div class="nav"><button id="prev">← Назад</button><span id="pageCount">Страница 0</span><button id="next">Вперёд →</button></div><div id="status" class="status" role="status">Загружаем альбом…</div><div class="small">Фотографии сохраняются в отдельном облачном хранилище альбома. Максимум 12 МБ на фото.</div></main></section>
+<script>
+const API="https://br-calm-moon-bgp6ojl1-albumapi.compute.c-9.eu-central-1.aws.neon.tech";
+const $=id=>document.getElementById(id);let photos=[],page=0;
+function show(id){["welcome","greeting","albumScreen"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+$("openCard").onclick=$("openButton").onclick=()=>show("greeting");
+$("goAlbum").onclick=e=>{e.preventDefault();show("albumScreen");loadPhotos();};
+function setStatus(t){$("status").textContent=t;}
+function render(){
+ const left=photos[page],right=photos[page+1];
+ $("leftPage").innerHTML=left?'<img alt="Фотография альбома" src="'+left.url+'"><div class="caption">'+new Date(left.lastModified||Date.now()).toLocaleDateString("ru-RU")+'</div>':'<div class="empty"><b>📖</b>Здесь появятся фотографии.<br>Нажми «Добавить фотографии».</div>';
+ $("rightPage").innerHTML=right?'<img alt="Фотография альбома" src="'+right.url+'"><div class="caption">'+new Date(right.lastModified||Date.now()).toLocaleDateString("ru-RU")+'</div>':'<div class="empty"><b>❤️</b>Пусть здесь собираются<br>самые тёплые моменты.</div>';
+ $("pageCount").textContent=photos.length?('Страницы '+(page+1)+'–'+Math.min(page+2,photos.length)+' из '+photos.length):"Страница 0";
+ $("prev").disabled=page===0;$("next").disabled=page+2>=photos.length;
+}
+async function loadPhotos(){
+ setStatus("Загружаем фотографии…");
+ try{const r=await fetch(API+"/photos");if(!r.ok)throw Error();const d=await r.json();photos=d.photos||[];page=0;render();setStatus(photos.length?"Фотографии загружены из облака.":"Альбом пока пустой — добавь первые фотографии.");}
+ catch(e){setStatus("Не удалось загрузить фотографии. Проверь подключение и обнови страницу.");}
+}
+$("prev").onclick=()=>{page=Math.max(0,page-2);render();};
+$("next").onclick=()=>{page=Math.min(Math.max(0,photos.length-2),page+2);render();};
+$("addBtn").onclick=()=>$("photoInput").click();
+$("photoInput").onchange=async e=>{
+ const files=[...e.target.files||[]];if(!files.length)return;
+ $("addBtn").disabled=true;
+ try{
+  for(let i=0;i<files.length;i++){
+   const file=files[i];setStatus('Загружаем '+(i+1)+' из '+files.length+': '+file.name);
+   const p=await fetch(API+"/upload-url",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({type:file.type,size:file.size})});
+   if(!p.ok){const er=await p.json().catch(()=>({}));throw Error(er.error||"Не удалось подготовить загрузку.");}
+   const data=await p.json();
+   const put=await fetch(data.putUrl,{method:"PUT",headers:data.headers,body:file});
+   if(!put.ok)throw Error("Не удалось отправить фото в облако. Возможно, браузер заблокировал загрузку.");
+  }
+  setStatus("Готово! Фотографии сохранены ❤️");await loadPhotos();
+ }catch(err){setStatus(err.message||"Ошибка загрузки.");}
+ finally{$("addBtn").disabled=false;$("photoInput").value="";}
+};
+loadPhotos();
+</script></body></html>
