@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Для Добрыни ❤️</title>
+<title>Открытка для Добрыни</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#653448;background:radial-gradient(circle at 15% 15%,#fff 0,transparent 28%),linear-gradient(135deg,#f9dce6,#fff0e8 55%,#f3d4df);overflow-x:hidden}
 button{font:inherit;cursor:pointer;border:0}.hidden{display:none!important}.screen{min-height:100vh;display:grid;place-items:center;padding:22px}
@@ -12,11 +12,45 @@ button{font:inherit;cursor:pointer;border:0}.hidden{display:none!important}.scre
 .book{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:570px;background:linear-gradient(90deg,#f4e4d4,#fff5e8 50%,#f4e4d4);padding:18px;gap:3px}.page{background:#fffdf7;min-height:540px;padding:18px;border:1px solid #eadac8;box-shadow:inset 0 0 25px #9e7a4c0b;display:flex;flex-direction:column;position:relative;transform-origin:left center;animation:pageIn .55s both}.page:first-child{border-radius:12px 2px 2px 12px}.page:last-child{border-radius:2px 12px 12px 2px;transform-origin:right center}.page.flip{animation:flip .55s ease}.slots{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1}.slot{min-height:220px;border:2px dashed #e2bdc7;border-radius:13px;background:linear-gradient(145deg,#fffaf7,#fdf0f2);display:grid;place-items:center;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}.slot:hover{transform:translateY(-3px);border-color:#c87991;box-shadow:0 9px 22px #8e4a5e18}.slot img{width:100%;height:100%;min-height:220px;object-fit:cover;position:absolute;inset:0;animation:photoIn .5s both}.slot .slot-empty{position:relative;z-index:1;text-align:center;padding:12px;color:#a77b86;font:14px Arial}.slot-empty .plus{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin:0 auto 9px;background:#f4dce4;color:#a34f6b;font:30px Arial}.slot .choose{position:absolute;z-index:2;bottom:9px;left:9px;right:9px;background:#ffffffed;color:#85435a;border-radius:20px;padding:9px 8px;font:13px Arial;box-shadow:0 3px 12px #54243520}.slot .choose:hover{background:#fff}.slot input{display:none}.slot-number{position:absolute;z-index:2;top:8px;left:9px;background:#ffffffdb;color:#8b5667;border-radius:12px;padding:4px 8px;font:11px Arial}.nav{display:flex;justify-content:center;gap:18px;align-items:center;padding:14px;background:#f1dfd5}.nav button{background:#8e4a5e;color:white;border-radius:25px;padding:10px 20px;transition:.2s}.nav button:hover:not(:disabled){transform:translateY(-2px)}.nav button:disabled{opacity:.35;cursor:not-allowed}.status{min-height:24px;text-align:center;color:#8e4a5e;font:14px Arial;padding:8px}.small-note{font:12px Arial;color:#987b80;text-align:center;padding:0 14px 12px}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@keyframes letterOpen{from{opacity:0;transform:scale(.88) rotateX(12deg)}to{opacity:1;transform:scale(1) rotateX(0)}}@keyframes photoIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}@keyframes pageIn{from{opacity:.4;transform:rotateY(-8deg)}to{opacity:1;transform:rotateY(0)}}@keyframes flip{50%{transform:rotateY(-12deg);opacity:.7}100%{transform:rotateY(0);opacity:1}}@keyframes bob{to{transform:translateX(7px)}}@media(max-width:720px){.book{grid-template-columns:1fr;padding:10px}.page{min-height:500px}.page:nth-child(2){display:none}.slot{min-height:190px}.slot img{min-height:190px}.album-screen{padding:10px}.album{min-height:calc(100vh - 20px)}.card-cover{height:430px}}
 @media(max-width:390px){.slots{gap:9px}.slot{min-height:160px}.slot img{min-height:160px}.page{padding:12px}}
+
+/* Мужской стиль: тёмно-синий, сталь, голубой и немного золота */
+body{color:#e8f1ff;background:radial-gradient(circle at 12% 10%,#24436a 0,transparent 30%),linear-gradient(135deg,#071426,#102b4b 55%,#081a30)}
+.primary{background:linear-gradient(135deg,#2784c7,#14518c);color:#fff;box-shadow:0 9px 22px #020b1d88}
+.primary:hover{box-shadow:0 13px 26px #020b1dcc}
+.card-cover{background:linear-gradient(145deg,#173b63,#0b203b 58%,#071426);border-color:#b9c9d8;box-shadow:0 25px 55px #020914aa}
+.card-cover:before,.card-cover:after{border-color:#d8e6f4aa}
+.card-cover:after{border-color:#d8e6f488}
+.card-cover .ornament{color:#d9b96c99}
+.cover-text{color:#f0f5fc;text-shadow:0 2px 8px #0008}
+.cover-text .line{background:#d6b66b}
+.hint{color:#dbe9f8}
+.letter{background:linear-gradient(145deg,#f8fbff,#e6eef7);border-color:#c3d1df;color:#1b3551;box-shadow:0 20px 60px #02091488}
+.letter h1{color:#155b91}
+.next{background:#176ba8;box-shadow:0 7px 20px #176ba855}
+.album{background:#0d2036;border-color:#b6c8d8;box-shadow:0 22px 65px #020914aa}
+.album-head{background:linear-gradient(105deg,#0b2747,#155b91);color:#f5f9ff}
+.album-head p{color:#c8e3f8}
+.toolbar button{background:#e8f1fa;color:#123e65}
+.toolbar button:hover{background:#fff}
+.book{background:linear-gradient(90deg,#172e47,#243d58 50%,#172e47)}
+.page{background:#f4f7fb;border-color:#c5d2df;box-shadow:inset 0 0 25px #1c3c5a12}
+.slot{border-color:#91abc4;background:linear-gradient(145deg,#f9fcff,#e8f1f8)}
+.slot:hover{border-color:#247db7;box-shadow:0 9px 22px #163c5a24}
+.slot .slot-empty{color:#58748e}
+.slot-empty .plus{background:#dbeaf6;color:#176ba8}
+.slot .choose{color:#174c77}
+.slot-number{color:#234a6d}
+.nav{background:#dce7f1}
+.nav button{background:#155b91;color:white}
+.status{color:#d8e8f7}
+.small-note{color:#a9c1d8}
+@media(max-width:720px){.album{background:#0d2036}}
+
 </style></head>
 <body>
-<section id="welcome" class="screen"><div class="cover-wrap"><div class="card-cover" id="openCard" role="button" tabindex="0" aria-label="Открыть открытку"><span class="ornament a">✦</span><span class="ornament b">♡</span><div class="cover-text"><div class="small">С любовью и теплом</div><div class="line"></div><h1>Для<br>Добрыни</h1><div class="line"></div><p>Особенный день · 2026</p></div></div><p class="hint">Нажми на открытку, чтобы открыть ❤️</p><button class="primary" id="openButton">Открыть открытку</button></div></section>
+<section id="welcome" class="screen"><div class="cover-wrap"><div class="card-cover" id="openCard" role="button" tabindex="0" aria-label="Открыть открытку"><span class="ornament a">✦</span><span class="ornament b">♡</span><div class="cover-text"><div class="small">С любовью и теплом</div><div class="line"></div><h1>Для<br>Добрыни</h1><div class="line"></div><p>Особенный день · 2026</p></div></div><p class="hint">Нажми на открытку, чтобы открыть</p><button class="primary" id="openButton">Открыть открытку</button></div></section>
 <section id="greeting" class="screen hidden"><div class="letter"><h1>С днём рождения! 🎉</h1><p>Добрыня, это тебе! ❤️</p><p>Желаю счастья, радости, исполнения желаний, крутых приключений и побольше ярких моментов!</p><div>🎁 🎉 🥳</div><a href="#" class="next" id="goAlbum" aria-label="Перейти к альбому">➜</a></div></section>
-<section id="albumScreen" class="screen album-screen hidden"><main class="album"><header class="album-head"><div><h1>Альбом Добрыни</h1><p>Твои фотографии — на память ❤️</p></div><div class="toolbar"><button id="addBtn">＋ Добавить фотографии</button><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden></div></header><div class="book"><section class="page" id="leftPage"><div class="slots" id="leftSlots"></div></section><section class="page" id="rightPage"><div class="slots" id="rightSlots"></div></section></div><div class="nav"><button id="prev">← Назад</button><span id="pageCount">Страницы 1–8</span><button id="next">Вперёд →</button></div><div id="status" class="status" role="status">Подключаем альбом…</div><div class="small-note">В каждой ячейке своя кнопка добавления или замены фото. Фотографии сохраняются в облаке.</div></main></section>
+<section id="albumScreen" class="screen album-screen hidden"><main class="album"><header class="album-head"><div><h1>Альбом Добрыни</h1><p>Фотографии и яркие моменты на память</p></div><div class="toolbar"><button id="addBtn">＋ Добавить фотографии</button><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden></div></header><div class="book"><section class="page" id="leftPage"><div class="slots" id="leftSlots"></div></section><section class="page" id="rightPage"><div class="slots" id="rightSlots"></div></section></div><div class="nav"><button id="prev">← Назад</button><span id="pageCount">Страницы 1–8</span><button id="next">Вперёд →</button></div><div id="status" class="status" role="status">Подключаем альбом…</div><div class="small-note">В каждой ячейке своя кнопка добавления или замены фото. Фотографии сохраняются в облаке.</div></main></section>
 <script>
 const API="https://br-calm-moon-bgp6ojl1-albumapi.compute.c-9.eu-central-1.aws.neon.tech/";
 const $=id=>document.getElementById(id);let photos=[],page=0,busy=false;
@@ -58,7 +92,7 @@ async function uploadPhoto(file,slot){
   const r=await fetch(API+"upload",{method:"POST",headers:{"Content-Type":file.type,"X-Slot":String(slot)},body:file});
   const data=await r.json().catch(()=>({}));
   if(!r.ok)throw Error(data.error||"Ошибка загрузки: "+r.status);
-  await loadPhotos();setStatus("Фото сохранено в ячейке "+(slot+1)+" ❤️");
+  await loadPhotos();setStatus("Фото сохранено в ячейке "+(slot+1)");
  }catch(e){setStatus("Не получилось загрузить: "+e.message);}
  finally{busy=false;render();}
 }
