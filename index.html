@@ -92,7 +92,7 @@ async function uploadPhoto(file,slot){
   const r=await fetch(API+"upload",{method:"POST",headers:{"Content-Type":file.type,"X-Slot":String(slot)},body:file});
   const data=await r.json().catch(()=>({}));
   if(!r.ok)throw Error(data.error||"Ошибка загрузки: "+r.status);
-  await loadPhotos();setStatus("Фото сохранено в ячейке "+(slot+1)");
+  await loadPhotos();setStatus("Фото сохранено в ячейке "+(slot+1));
  }catch(e){setStatus("Не получилось загрузить: "+e.message);}
  finally{busy=false;render();}
 }
