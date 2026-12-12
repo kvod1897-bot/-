@@ -1,0 +1,806 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Для Добрыни ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,#25104d,#6d286d,#e85d75);
+    color: white;
+}
+
+.page {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1s, transform 1s;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-100%);
+}
+
+/* ОТКРЫТКА */
+
+.scene {
+    width: min(390px,85vw);
+    height: 480px;
+    position: relative;
+    perspective: 1300px;
+}
+
+.hint {
+    position: absolute;
+    top: -30px;
+    width: 100%;
+    text-align: center;
+    font: 16px Arial;
+    color: #ffe6bc;
+}
+
+.card {
+    position: absolute;
+    inset: 30px 0 0;
+    cursor: pointer;
+    transform-style: preserve-3d;
+}
+
+.inside {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: linear-gradient(145deg,#fff6e8,#ffd6dc);
+    color: #9c3154;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    box-shadow: 0 20px 70px #15062688;
+}
+
+.inside-content {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 1s .7s;
+}
+
+.open .inside-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.inside h1 { font-size: 32px; }
+.inside p { font-size: 19px; line-height: 1.6; }
+
+.cover {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.4s cubic-bezier(.68,-.1,.25,1);
+    z-index: 3;
+}
+
+.open .cover { transform: rotateY(-165deg); }
+
+.front,.back {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.front {
+    background: linear-gradient(145deg,#e83c67,#9c174c);
+    border: 5px solid #ffd88c;
+}
+
+.front h2 { font-size: 38px; }
+
+.big-heart {
+    font-size: 85px;
+    animation: pulse 1.5s infinite;
+}
+
+.back {
+    background: #d72e5a;
+    transform: rotateY(180deg);
+    border: 5px solid #ffd88c;
+}
+
+.arrow {
+    position: absolute;
+    left: calc(100% + 15px);
+    top: 50%;
+    font-size: 65px;
+    color: #ffe69b;
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    text-shadow: 0 0 20px white;
+}
+
+.arrow.show {
+    pointer-events: auto;
+    animation: arrowAppear 1s forwards, arrowMove 1.5s 1s infinite;
+}
+
+@keyframes arrowAppear {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes arrowMove {
+    50% { margin-left: 12px; }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.1); }
+}
+
+/* КОНФЕТТИ */
+
+.confetti {
+    position: fixed;
+    top: -30px;
+    z-index: 20;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(800deg);
+        opacity: 0;
+    }
+}
+
+/* АЛЬБОМ */
+
+#page2 {
+    transform: translateX(100%);
+    padding: 0;
+    overflow: hidden;
+}
+
+#page2.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.album {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2vh 2vw;
+}
+
+.book {
+    position: relative;
+    width: min(96vw,1500px);
+    height: min(82vh,900px);
+    perspective: 2500px;
+    filter: drop-shadow(0 25px 35px #17082499);
+}
+
+.book-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    border: 7px solid #f8d69a;
+    border-radius: 12px 24px 24px 12px;
+    background: radial-gradient(circle at 50% 40%,#d94c75,#a91e52 55%,#67113b);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transform-origin: left center;
+    transition: transform 1.6s cubic-bezier(.7,0,.2,1);
+    box-shadow: inset 0 0 40px #4c082e88;
+}
+
+.book-cover::before {
+    content: "";
+    position: absolute;
+    inset: 17px;
+    border: 2px solid #f9d99d;
+    border-radius: 8px 18px 18px 8px;
+    pointer-events: none;
+}
+
+.book-cover.opened {
+    transform: rotateY(-180deg);
+    pointer-events: none;
+}
+
+.cover-decoration {
+    font-size: clamp(50px,9vw,110px);
+    margin-bottom: 20px;
+}
+
+.book-cover h2 {
+    font-size: clamp(30px,5vw,62px);
+    color: #ffe8b5;
+    text-shadow: 0 4px 15px #3b071f;
+    margin: 10px;
+}
+
+.cover-hint {
+    position: absolute;
+    bottom: 35px;
+    font-size: 17px;
+    color: #ffe8b5;
+    animation: pulse 1.5s infinite;
+}
+
+/* СТРАНИЦЫ */
+
+.book-pages {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    background: #f4e3c9;
+    border-radius: 8px 18px 18px 8px;
+    overflow: hidden;
+    border: 5px solid #d5b58c;
+}
+
+.book-pages::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 22px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg,#9a7958aa,#fff0,#9a795866);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.book-page {
+    width: 50%;
+    height: 100%;
+    padding: clamp(12px,2.5vw,35px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #773a4e;
+    background: linear-gradient(90deg,#e7d4b8,#fff8e9 8%,#fff8e9 92%,#e8d8c0);
+    position: relative;
+}
+
+.book-page.left { border-right: 1px solid #d6c1a4; }
+.book-page.right { border-left: 1px solid #d6c1a4; }
+
+.photo-frame {
+    width: 100%;
+    height: 78%;
+    padding: 12px;
+    background: #fffdf6;
+    border: 1px solid #e3d3bd;
+    box-shadow: 0 5px 18px #5e3b2b30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg,#fbd2dc,#e9a9c1);
+    border: 2px dashed #ca7895;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #9b4967;
+    font-size: clamp(35px,6vw,75px);
+    gap: 12px;
+}
+
+.photo-placeholder small { font-size: 17px; }
+
+.photo-caption {
+    margin-top: 15px;
+    font-size: clamp(14px,2vw,22px);
+    text-align: center;
+    color: #87465d;
+}
+
+.page-number {
+    position: absolute;
+    bottom: 12px;
+    color: #a68a72;
+    font-size: 14px;
+}
+
+/* ЛИСТАНИЕ */
+
+.turning-sheet {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 50%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(.65,0,.25,1);
+    pointer-events: none;
+}
+
+.turning-sheet.turn { transform: rotateY(-180deg); }
+
+.sheet-side {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: #fff5e3;
+    border: 1px solid #d6c1a4;
+    padding: clamp(12px,2.5vw,35px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.sheet-side.back-side { transform: rotateY(180deg); }
+.sheet-side .photo-frame { height: 78%; }
+
+/* КНОПКИ */
+
+.album-controls {
+    position: absolute;
+    bottom: -60px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.album-controls button,
+.back-button,
+.upload-button {
+    padding: 11px 20px;
+    border: 2px solid #ffe6ad;
+    background: #ffffff20;
+    color: white;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.album-controls button:hover,
+.back-button:hover,
+.upload-button:hover {
+    background: #ffffff45;
+}
+
+.album-controls button:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+.counter {
+    color: #ffe6ad;
+    font: 16px Arial;
+    min-width: 55px;
+    text-align: center;
+}
+
+.back-button {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 20;
+}
+
+.upload-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 20;
+    background: #a52c59;
+}
+
+#photoInput { display: none; }
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media(max-width:650px) {
+    .scene { height: 430px; }
+
+    .arrow {
+        left: 50%;
+        top: calc(100% + 5px);
+        font-size: 48px;
+        transform: rotate(90deg);
+    }
+
+    .arrow.show {
+        animation: mobileArrow 1s forwards, mobileMove 1.5s 1s infinite;
+    }
+
+    @keyframes mobileArrow {
+        from { opacity: 0; transform: translateY(-15px) rotate(90deg); }
+        to { opacity: 1; transform: translateY(0) rotate(90deg); }
+    }
+
+    @keyframes mobileMove {
+        50% { margin-top: 10px; }
+    }
+
+    .album { padding: 10px; }
+
+    .book {
+        width: 98vw;
+        height: 70vh;
+        margin-top: 35px;
+    }
+
+    .book-pages { border-width: 3px; }
+    .book-page { padding: 7px; }
+    .photo-frame { padding: 5px; height: 72%; }
+
+    .photo-placeholder { font-size: 30px; }
+    .photo-placeholder small { font-size: 12px; }
+
+    .photo-caption {
+        font-size: 12px;
+        margin-top: 8px;
+    }
+
+    .album-controls {
+        bottom: -48px;
+        gap: 6px;
+    }
+
+    .album-controls button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .counter { font-size: 12px; }
+
+    .back-button,.upload-button {
+        top: 8px;
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ОТКРЫТКА -->
+
+<div class="page" id="page1">
+    <div class="scene">
+        <div class="hint" id="hint">✨ Нажми на открытку ✨</div>
+
+        <div class="card" id="card">
+            <div class="inside">
+                <div class="inside-content">
+                    <div style="font-size:65px">🎂</div>
+                    <h1>С днём рождения!</h1>
+                    <p>
+                        Добрыня, это тебе! ❤️<br><br>
+                        Желаю счастья, радости,
+                        исполнения желаний,
+                        крутых приключений
+                        и побольше ярких моментов!
+                    </p>
+                    <div style="font-size:35px">🎁 🎉 🥳</div>
+                </div>
+            </div>
+
+            <div class="cover">
+                <div class="front">
+                    <div class="big-heart">❤️</div>
+                    <h2>Для Добрыни</h2>
+                    <small>Особенная открытка</small>
+                    <div style="font-size:35px;margin-top:25px">✨ 🎁 ✨</div>
+                </div>
+                <div class="back"></div>
+            </div>
+        </div>
+
+        <button class="arrow" id="arrow">➜</button>
+    </div>
+</div>
+
+<!-- АЛЬБОМ -->
+
+<div class="page hidden" id="page2">
+
+    <button class="back-button" id="back">← К открытке</button>
+
+    <label class="upload-button" for="photoInput">
+        + Добавить фотографии
+    </label>
+    <input type="file" id="photoInput" accept="image/*" multiple>
+
+    <div class="album">
+        <div class="book">
+
+            <div class="book-cover" id="bookCover">
+                <div class="cover-decoration">📖</div>
+                <h2>Альбом Добрыни</h2>
+                <p>❤️</p>
+                <div class="cover-hint">Нажми, чтобы открыть</div>
+            </div>
+
+            <div class="book-pages">
+
+                <div class="book-page left">
+                    <div class="photo-frame" id="leftPhoto"></div>
+                    <div class="photo-caption" id="leftCaption">✨</div>
+                    <div class="page-number" id="leftNumber">1</div>
+                </div>
+
+                <div class="book-page right">
+                    <div class="photo-frame" id="rightPhoto"></div>
+                    <div class="photo-caption" id="rightCaption">❤️</div>
+                    <div class="page-number" id="rightNumber">2</div>
+                </div>
+
+                <div class="turning-sheet" id="turningSheet">
+                    <div class="sheet-side">
+                        <div class="photo-frame" id="sheetFrontPhoto"></div>
+                        <div class="photo-caption" id="sheetFrontCaption"></div>
+                    </div>
+                    <div class="sheet-side back-side">
+                        <div class="photo-frame" id="sheetBackPhoto"></div>
+                        <div class="photo-caption" id="sheetBackCaption"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="album-controls">
+                <button id="prevPage" disabled>← Назад</button>
+                <span class="counter" id="counter">1 / 1</span>
+                <button id="nextPage">Вперёд →</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+const card = document.getElementById('card');
+const arrow = document.getElementById('arrow');
+const page1 = document.getElementById('page1');
+const page2 = document.getElementById('page2');
+
+let opened = false;
+
+function confetti() {
+    for(let i = 0; i < 100; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        el.textContent = ['🎉','✨','❤️','🎊','⭐','🎈'][Math.floor(Math.random()*6)];
+        el.style.left = Math.random()*100+'vw';
+        el.style.fontSize = (15+Math.random()*22)+'px';
+        el.style.animationDuration = (3+Math.random()*4)+'s';
+        el.style.animationDelay = Math.random()*1.5+'s';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 9000);
+    }
+}
+
+card.addEventListener('click', () => {
+    if(opened) return;
+    opened = true;
+    card.classList.add('open');
+    document.getElementById('hint').textContent = '🎉 С праздником, Добрыня! 🎉';
+    confetti();
+
+    setTimeout(() => arrow.classList.add('show'), 2000);
+});
+
+arrow.addEventListener('click', () => {
+    page1.classList.add('hidden');
+    page2.classList.remove('hidden');
+
+    requestAnimationFrame(() => page2.classList.add('visible'));
+});
+
+document.getElementById('back').addEventListener('click', () => {
+    page2.classList.remove('visible');
+
+    setTimeout(() => {
+        page2.classList.add('hidden');
+        page1.classList.remove('hidden');
+    }, 800);
+});
+
+/* ОТКРЫТИЕ КНИГИ */
+
+const bookCover = document.getElementById('bookCover');
+let bookOpened = false;
+
+bookCover.addEventListener('click', () => {
+    if(bookOpened) return;
+    bookOpened = true;
+    bookCover.classList.add('opened');
+});
+
+/* ФОТОГРАФИИ */
+
+const photoInput = document.getElementById('photoInput');
+let photos = [];
+
+photoInput.addEventListener('change', (event) => {
+    const files = Array.from(event.target.files || []);
+
+    for(const file of files) {
+        if(!file.type.startsWith('image/')) continue;
+
+        const url = URL.createObjectURL(file);
+        photos.push({
+            url,
+            name: file.name
+        });
+    }
+
+    photoInput.value = '';
+    currentSpread = 0;
+    updateBook();
+});
+
+/* СТРАНИЦЫ */
+
+let currentSpread = 0;
+let flipping = false;
+
+const leftPhoto = document.getElementById('leftPhoto');
+const rightPhoto = document.getElementById('rightPhoto');
+const leftCaption = document.getElementById('leftCaption');
+const rightCaption = document.getElementById('rightCaption');
+const leftNumber = document.getElementById('leftNumber');
+const rightNumber = document.getElementById('rightNumber');
+
+const sheet = document.getElementById('turningSheet');
+const sheetFrontPhoto = document.getElementById('sheetFrontPhoto');
+const sheetBackPhoto = document.getElementById('sheetBackPhoto');
+const sheetFrontCaption = document.getElementById('sheetFrontCaption');
+const sheetBackCaption = document.getElementById('sheetBackCaption');
+
+const counter = document.getElementById('counter');
+const prevButton = document.getElementById('prevPage');
+const nextButton = document.getElementById('nextPage');
+
+function makePhoto(index) {
+    if(photos[index]) {
+        return `<img src="${photos[index].url}" alt="Фотография ${index+1}">`;
+    }
+
+    return `
+        <div class="photo-placeholder">
+            📷
+            <small>Фото ${index+1}</small>
+        </div>
+    `;
+}
+
+function updateBook() {
+    const totalSpreads = Math.max(1, Math.ceil(photos.length / 2));
+    const leftIndex = currentSpread * 2;
+    const rightIndex = leftIndex + 1;
+
+    leftPhoto.innerHTML = makePhoto(leftIndex);
+    rightPhoto.innerHTML = makePhoto(rightIndex);
+
+    leftCaption.textContent = photos[leftIndex]?.name || '✨';
+    rightCaption.textContent = photos[rightIndex]?.name || '❤️';
+
+    leftNumber.textContent = leftIndex + 1;
+    rightNumber.textContent = rightIndex + 1;
+
+    counter.textContent = `${currentSpread + 1} / ${totalSpreads}`;
+
+    prevButton.disabled = currentSpread === 0;
+    nextButton.disabled = currentSpread >= totalSpreads - 1;
+}
+
+function turnNext() {
+    const totalSpreads = Math.max(1, Math.ceil(photos.length / 2));
+
+    if(flipping || currentSpread >= totalSpreads - 1 || !bookOpened) return;
+
+    flipping = true;
+
+    const nextLeft = currentSpread * 2 + 2;
+    const nextRight = nextLeft + 1;
+
+    sheetFrontPhoto.innerHTML = makePhoto(nextLeft);
+    sheetBackPhoto.innerHTML = makePhoto(nextRight);
+
+    sheetFrontCaption.textContent = photos[nextLeft]?.name || '✨';
+    sheetBackCaption.textContent = photos[nextRight]?.name || '❤️';
+
+    sheet.classList.remove('turn');
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => sheet.classList.add('turn'));
+    });
+
+    setTimeout(() => {
+        currentSpread++;
+        updateBook();
+        sheet.classList.remove('turn');
+        flipping = false;
+    }, 1000);
+}
+
+function turnPrevious() {
+    if(flipping || currentSpread <= 0 || !bookOpened) return;
+
+    flipping = true;
+    currentSpread--;
+    updateBook();
+
+    sheet.classList.remove('turn');
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => sheet.classList.add('turn'));
+    });
+
+    setTimeout(() => {
+        sheet.classList.remove('turn');
+        flipping = false;
+    }, 1000);
+}
+
+nextButton.addEventListener('click', turnNext);
+prevButton.addEventListener('click', turnPrevious);
+
+updateBook();
+</script>
+
+</body>
+</html>
